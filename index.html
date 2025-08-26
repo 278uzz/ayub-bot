@@ -1,0 +1,29 @@
+﻿const TelegramBot = require("node-telegram-bot-api");
+const express = require("express");
+const path = require("path");
+
+const token = process.env.BOT_TOKEN;
+const bot = new TelegramBot(token, { polling: true });
+
+const app = express();
+
+// Static fayllar (HTML, CSS, JS) uchun
+app.use(express.static(path.join(__dirname, "public")));
+
+// Foydalanuvchi /start bosganda WebApp tugma chiqadi
+bot.onText(/\/start/, (msg) => {
+  const chatId = msg.chat.id;
+  bot.sendMessage(chatId, "👋 Salom! Quyidagi tugmadan WebApp’ni oching:", {
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: "🚀 ClickEarn ochish", web_app: { url: "https://your-app.up.railway.app" } }
+        ]
+      ]
+    }
+  });
+});
+
+// Railway uchun port
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("✅ Server ishlayapti port:", PORT));
